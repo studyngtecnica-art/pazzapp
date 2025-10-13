@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">Detalle de Modalidad - Colegio E.E.S.T Nº1</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <h1 class="logo">E.E.S.<span class="highlight">T Nº1</span></h1>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="materias.html">Materias</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        
+        <section id="modalidad-content" class="modalidad-detail-section">
+            <h2 style="text-align: center; color: var(--primary-color);">Cargando Información...</h2>
+        </section>
+
+        <p style="text-align: center; margin-top: 40px;">
+            <a href="materias.html" class="cta-button" style="background-color: var(--primary-color);">Ver todas las Materias por Año</a>
+        </p>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Colegio Técnico. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // -----------------------------------------------------
+        // DATOS DETALLADOS DE LAS MODALIDADES (La información que se mostrará)
+        // -----------------------------------------------------
+        const modalidadData = {
+            "informatica": {
+                title: "Especialidad en Informática Profesional y Personal",
+                color: "#3498db",
+                description: "Esta rama se enfoca en el desarrollo de soluciones de software, el diseño de bases de datos robustas y la administración de redes y sistemas operativos. Los egresados están capacitados para analizar, diseñar, programar y mantener sistemas informáticos.",
+                skills: [
+                    "Desarrollo de Aplicaciones Web y Móviles (Front-end/Back-end).",
+                    "Administración y Optimización de Bases de Datos (SQL).",
+                    "Redes, Seguridad Informática y Servidores.",
+                    "Lógica de Programación y Estructuras de Datos Avanzadas.",
+                    "Análisis y Diseño de Sistemas."
+                ]
+            },
+            "electromecanica": {
+                title: "Especialidad en Electromecánica",
+                color: "#e67e22",
+                description: "Combina la ingeniería mecánica y eléctrica para el diseño, mantenimiento y automatización de procesos industriales. Esta especialidad abarca desde la electrónica de potencia hasta la robótica y el control de máquinas complejas.",
+                skills: [
+                    "Diseño y Mantenimiento de Máquinas Eléctricas (Motores/Generadores).",
+                    "Automatización Industrial con Controladores Lógicos Programables (PLC).",
+                    "Sistemas de Neumática, Hidráulica y Servomecanismos.",
+                    "Robótica y Mecatrónica.",
+                    "Interpretación y Montaje de Circuitos Eléctricos."
+                ]
+            },
+            "obra": {
+                title: "Especialidad en Maestro Mayor de Obra (Construcciones)",
+                color: "#9b59b6",
+                description: "Forma profesionales capacitados para proyectar, dirigir y ejecutar obras de arquitectura de baja y media complejidad. El enfoque incluye el cálculo estructural, el conocimiento de materiales, la gestión de obra y la normativa legal.",
+                skills: [
+                    "Diseño Arquitectónico y Planimetría.",
+                    "Cálculo de Estructuras y Resistencia de Materiales.",
+                    "Instalaciones Sanitarias, de Gas y Eléctricas.",
+                    "Presupuesto, Cómputo Métrico y Licitaciones.",
+                    "Dirección y Gestión de Proyectos de Construcción."
+                ]
+            }
+        };
+        
+        // -----------------------------------------------------
+        // LÓGICA DE CARGA AL INICIO
+        // -----------------------------------------------------
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const modalidadId = params.get('modalidadId');
+            const contentContainer = document.getElementById('modalidad-content');
+
+            if (modalidadId) {
+                renderModalidadDetail(modalidadId, contentContainer);
+            } else {
+                contentContainer.innerHTML = '<h2 class="error-msg">Error: Modalidad no especificada. Por favor, vuelve a la página de inicio.</h2>';
+            }
+        });
+
+
+        // -----------------------------------------------------
+        // FUNCIÓN DE RENDERIZADO DEL CONTENIDO
+        // -----------------------------------------------------
+        function renderModalidadDetail(id, container) {
+            const data = modalidadData[id];
+            
+            if (!data) {
+                container.innerHTML = `<h2 class="error-msg">Modalidad "${id}" no encontrada.</h2>`;
+                return;
+            }
+            
+            // Actualiza el título de la pestaña del navegador
+            document.getElementById('page-title').textContent = data.title;
+
+
+            // Construcción del HTML
+            let skillsHTML = data.skills.map(skill => `<li>${skill}</li>`).join('');
+
+            container.innerHTML = `
+                <h2 style="color: ${data.color}; border-bottom: 3px solid ${data.color}; padding-bottom: 10px; margin-bottom: 30px;">${data.title}</h2>
+                
+                <div class="content-body">
+                    <p style="font-size: 1.1em; line-height: 1.8;">${data.description}</p>
+                    
+                    <h3 style="color: var(--accent-color); margin-top: 40px; margin-bottom: 15px;">Competencias y Áreas de Estudio:</h3>
+                    <ul class="skills-list">
+                        ${skillsHTML}
+                    </ul>
+                </div>
+            `;
+            
+            // Estiliza el contenedor principal de la sección
+            container.style.padding = '30px';
+            container.style.backgroundColor = '#fff';
+            container.style.borderRadius = '10px';
+            container.style.boxShadow = '0 4px 10px rgba(0, 0, 0, 0.05)';
+        }
+    </script>
+</body>
+</html>
